@@ -25,7 +25,7 @@ const PROVIDER_PRESETS: Record<AIProvider, { label: string; baseUrl: string; mod
 const EMPTY_SETTINGS: GlobalSettings = { aiProvider: 'openai', apiKey: '', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o', geminiKey: '' };
 
 const inputClass =
-  'w-full bg-surface-tertiary border border-border-primary rounded-xl px-4 py-3 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-text-primary focus:border-transparent transition-all';
+  'w-full bg-surface-tertiary border border-border-primary rounded-md px-3 py-2 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-text-primary focus:border-transparent transition-all';
 
 export function SettingsModal({ open, onClose, onSave }: Props) {
   const [settings, setSettings] = useState<GlobalSettings>(EMPTY_SETTINGS);
@@ -51,20 +51,20 @@ export function SettingsModal({ open, onClose, onSave }: Props) {
   function handleSave() { StorageService.saveSettings(settings); onSave(settings); onClose(); }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-      <div className="bg-surface-primary rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl max-h-[90vh] flex flex-col border border-border-primary">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4">
+      <div className="bg-surface-primary rounded-t-lg sm:rounded-lg w-full max-w-lg max-h-[90dvh] sm:max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-border-primary">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-border-secondary shrink-0">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-border-secondary shrink-0">
           <h2 className="text-xl font-bold text-text-primary">AI Settings</h2>
-          <button onClick={onClose} className="p-2 rounded-xl hover:bg-surface-tertiary text-text-tertiary hover:text-text-primary transition-colors">
+          <button onClick={onClose} className="p-2 rounded-md hover:bg-surface-tertiary text-text-tertiary hover:text-text-primary transition-colors">
             <X size={20} />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-6 overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-6 overflow-y-auto overscroll-contain">
           {/* Gemini Key for Live Search */}
-          <div className="bg-surface-secondary border border-border-secondary rounded-2xl p-5 space-y-3">
+          <div className="bg-surface-secondary border border-border-secondary rounded-lg p-4 space-y-3">
             <label className="flex items-center gap-2 text-sm font-bold text-text-primary">
               <Search size={16} className="text-text-secondary" /> Live Search (Google via Gemini)
             </label>
@@ -190,9 +190,9 @@ export function SettingsModal({ open, onClose, onSave }: Props) {
         </div>
 
         {/* Footer - always visible */}
-        <div className="flex justify-end gap-3 px-6 py-5 border-t border-border-secondary shrink-0 bg-surface-primary">
-          <button onClick={onClose} className="px-5 py-2.5 text-sm font-bold rounded-xl hover:bg-surface-tertiary text-text-secondary transition-colors">Cancel</button>
-          <button onClick={handleSave} className="px-6 py-2.5 text-sm bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover rounded-xl font-bold transition-colors shadow-sm">Save Settings</button>
+        <div className="flex justify-end gap-3 px-4 sm:px-6 py-4 sm:py-5 border-t border-border-secondary shrink-0 bg-surface-primary safe-area-pb">
+          <button onClick={onClose} className="px-4 py-2 text-sm font-bold rounded-md hover:bg-surface-tertiary text-text-secondary transition-colors">Cancel</button>
+          <button onClick={handleSave} className="px-4 py-2 text-sm bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover rounded-md font-bold transition-colors shadow-sm">Save Settings</button>
         </div>
       </div>
     </div>

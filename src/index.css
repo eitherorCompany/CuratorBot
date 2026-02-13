@@ -155,13 +155,21 @@
 /* ========================================
    GLOBAL STYLES
    ======================================== */
+html {
+  /* Prevent zoom on input focus on iOS */
+  -webkit-text-size-adjust: 100%;
+}
 body {
   font-family: var(--font-sans);
   background: var(--color-surface-secondary);
   color: var(--color-text-primary);
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
+}
+.safe-area-pb {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
 
 /* RTL text helper */

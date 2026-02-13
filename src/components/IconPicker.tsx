@@ -21,13 +21,13 @@ export function DynamicIcon({ name, ...props }: { name: string } & LucideProps) 
 
 export function IconPicker({ value, onChange }: { value: string; onChange: (icon: string) => void }) {
   return (
-    <div className="grid grid-cols-8 gap-1">
+    <div className="grid grid-cols-4 sm:grid-cols-8 gap-1">
       {ICON_NAMES.map((name) => (
         <button
           key={name}
           type="button"
           onClick={() => onChange(name)}
-          className={`p-2 rounded-xl transition-all ${
+          className={`p-2 rounded-md transition-all ${
             value === name
               ? 'bg-accent-soft ring-2 ring-accent text-accent'
               : 'hover:bg-surface-tertiary text-text-tertiary'

@@ -12,6 +12,7 @@ function App() {
   const { theme, toggleTheme } = useTheme();
   const [projects, setProjects] = useState<ProjectConfig[]>([]);
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settings, setSettings] = useState<GlobalSettings>({ aiProvider: 'openai', apiKey: '', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o', geminiKey: '' });
   const [items, setItems] = useState<ContentItem[]>([]);
 
@@ -52,17 +53,24 @@ function App() {
     refreshItems();
   }
 
+  const handleSelectProject = (id: string) => {
+    setActiveProjectId(id);
+    setSidebarOpen(false);
+  };
+
   return (
-    <div className="min-h-screen flex bg-surface-secondary">
+    <div className="min-h-dvh sm:min-h-screen flex bg-surface-secondary">
       <Sidebar
         projects={projects}
         activeId={activeProjectId}
-        onSelect={setActiveProjectId}
+        onSelect={handleSelectProject}
         onNewProject={() => { setEditingProject(null); setWorkspaceModalOpen(true); }}
         onEditProject={(p) => { setEditingProject(p); setWorkspaceModalOpen(true); }}
         onOpenSettings={() => setSettingsOpen(true)}
         theme={theme}
         onToggleTheme={toggleTheme}
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
       />
 
       {activeProject ? (
@@ -73,20 +81,32 @@ function App() {
           settings={settings}
           onItemsChange={refreshItems}
           onEditProject={(p) => { setEditingProject(p); setWorkspaceModalOpen(true); }}
+          onMenuClick={() => setSidebarOpen(true)}
         />
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center text-center bg-surface-secondary p-4">
-          <div className="bg-surface-primary border border-border-primary rounded-3xl p-10 max-w-md w-full shadow-sm flex flex-col items-center">
-            <div className="w-16 h-16 rounded-2xl bg-surface-secondary border border-border-secondary flex items-center justify-center mb-6">
+        <div className="flex-1 flex flex-col items-center justify-center text-center bg-surface-secondary p-4 min-h-0 w-full">
+          <div className="flex lg:hidden fixed z-40" style={{ top: 'max(1rem, env(safe-area-inset-top))', left: 'max(1rem, env(safe-area-inset-left))' }}>
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="p-2 rounded-md bg-surface-primary border border-border-primary hover:bg-surface-tertiary text-text-primary transition-colors shadow-sm"
+              aria-label="Open menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <div className="bg-surface-primary border border-border-primary rounded-lg p-6 sm:p-10 max-w-md w-full shadow-sm flex flex-col items-center mx-4">
+            <div className="w-16 h-16 rounded-lg bg-surface-secondary border border-border-secondary flex items-center justify-center mb-6">
               <Bot size={32} className="text-text-primary" />
             </div>
-            <h2 className="text-2xl font-bold text-text-primary mb-2">Welcome to CuratorBot</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-text-primary mb-2">Welcome to CuratorBot</h2>
             <p className="text-sm text-text-secondary mb-8 leading-relaxed max-w-xs mx-auto">
               Your universal content engine. Create a workspace to start scanning, enriching, and broadcasting content.
             </p>
             <button
               onClick={() => { setEditingProject(null); setWorkspaceModalOpen(true); }}
-              className="w-full px-6 py-3.5 text-sm font-bold bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover rounded-xl transition-colors shadow-sm"
+              className="w-full px-4 py-2 text-sm font-bold bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover rounded-md transition-colors shadow-sm"
             >
               Create Your First Workspace
             </button>

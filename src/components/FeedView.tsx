@@ -12,11 +12,12 @@ interface Props {
   settings: GlobalSettings;
   onItemsChange: () => void;
   onEditProject: (project: ProjectConfig) => void;
+  onMenuClick?: () => void;
 }
 
 type FilterStatus = 'ALL' | ContentStatus;
 
-export function FeedView({ project, items, settings, onItemsChange, onEditProject }: Props) {
+export function FeedView({ project, items, settings, onItemsChange, onEditProject, onMenuClick }: Props) {
   const [scanning, setScanning] = useState(false);
   const [enrichingAll, setEnrichingAll] = useState(false);
   const [broadcastingAll, setBroadcastingAll] = useState(false);
@@ -92,19 +93,30 @@ export function FeedView({ project, items, settings, onItemsChange, onEditProjec
   ];
 
   return (
-    <div className="flex-1 flex flex-col h-screen overflow-hidden bg-surface-secondary transition-colors duration-200">
+    <div className="flex-1 flex flex-col min-h-0 h-dvh sm:h-screen overflow-hidden bg-surface-secondary transition-colors duration-200">
       {/* Header */}
       <header className="shrink-0 bg-surface-primary border-b border-border-secondary transition-colors duration-200">
-        <div className="px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-surface-secondary flex items-center justify-center border border-border-secondary">
+        <div className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+          <div className="flex items-start sm:items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+              {onMenuClick && (
+                <button
+                  onClick={onMenuClick}
+                  className="lg:hidden p-2 rounded-md hover:bg-surface-secondary text-text-primary border border-border-secondary shrink-0"
+                  aria-label="Open menu"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+                  </svg>
+                </button>
+              )}
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-surface-secondary flex items-center justify-center border border-border-secondary shrink-0">
                 <DynamicIcon name={project.icon} size={22} className="text-text-primary" />
               </div>
-              <div>
-                <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                   <h2
-                    className="text-2xl font-bold text-text-primary cursor-pointer hover:text-text-secondary transition-colors tracking-tight"
+                    className="text-lg sm:text-2xl font-bold text-text-primary cursor-pointer hover:text-text-secondary transition-colors tracking-tight truncate"
                     onClick={() => onEditProject(project)}
                     title="Click to edit workspace"
                   >
@@ -112,7 +124,7 @@ export function FeedView({ project, items, settings, onItemsChange, onEditProjec
                   </h2>
                   <button
                     onClick={() => onEditProject(project)}
-                    className="p-1.5 rounded-lg hover:bg-surface-secondary text-text-tertiary hover:text-text-primary transition-colors"
+                    className="p-1.5 rounded-md hover:bg-surface-secondary text-text-tertiary hover:text-text-primary transition-colors"
                     title="Workspace settings"
                   >
                     <Settings size={16} />
@@ -120,7 +132,7 @@ export function FeedView({ project, items, settings, onItemsChange, onEditProjec
                 </div>
                 <div className="flex items-center gap-2 mt-1 flex-wrap">
                   {project.sources.map((src, i) => (
-                    <span key={i} className="text-[11px] px-2.5 py-0.5 rounded-full bg-surface-tertiary text-text-secondary font-medium border border-border-secondary">
+                    <span key={i} className="text-[11px] px-2 py-0.5 rounded-md bg-surface-tertiary text-text-secondary font-medium border border-border-secondary">
                       {src.name}
                     </span>
                   ))}
@@ -133,55 +145,55 @@ export function FeedView({ project, items, settings, onItemsChange, onEditProjec
             {items.length > 0 && (
               <button
                 onClick={() => { if (confirm(`Clear all items in "${project.name}"?`)) { StorageService.clearItems(project.id); onItemsChange(); } }}
-                className="flex items-center gap-2 px-4 py-2 text-xs text-text-secondary hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-colors font-medium border border-transparent hover:border-red-100"
+                className="flex items-center gap-2 px-3 py-1.5 text-xs text-text-secondary hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-md transition-colors font-medium border border-transparent hover:border-red-100 shrink-0"
               >
-                <Trash2 size={14} /> Clear Workspace
+                <Trash2 size={14} className="shrink-0" /> <span className="hidden sm:inline">Clear Workspace</span>
               </button>
             )}
           </div>
 
           {/* Pipeline Actions */}
-          <div className="flex items-center gap-3 mt-8">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-6 sm:mt-8">
             <button
               onClick={handleScan}
               disabled={scanning}
-              className="flex items-center gap-2 px-6 py-2.5 text-[14px] font-bold bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover disabled:opacity-50 disabled:cursor-not-allowed rounded-xl transition-all shadow-sm active:scale-95"
+              className="flex items-center gap-2 px-4 py-2 text-[13px] sm:text-[14px] font-bold bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover disabled:opacity-50 disabled:cursor-not-allowed rounded-md transition-all shadow-sm active:scale-95"
             >
-              {scanning ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
+              {scanning ? <Loader2 size={16} className="animate-spin shrink-0" /> : <Search size={16} className="shrink-0" />}
               {scanning ? 'Scanning...' : `Scan (${project.scanCount})`}
             </button>
             <button
               onClick={handleEnrichAll}
               disabled={enrichingAll || counts.RAW === 0}
-              className="flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold bg-surface-primary text-text-primary border border-border-primary hover:bg-surface-secondary disabled:opacity-40 disabled:cursor-not-allowed rounded-xl transition-all shadow-sm"
+              className="flex items-center gap-2 px-4 py-2 text-[13px] sm:text-[14px] font-semibold bg-surface-primary text-text-primary border border-border-primary hover:bg-surface-secondary disabled:opacity-40 disabled:cursor-not-allowed rounded-md transition-all shadow-sm"
             >
-              {enrichingAll ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-              {enrichingAll ? 'Enriching...' : `Enrich All (${counts.RAW})`}
+              {enrichingAll ? <Loader2 size={16} className="animate-spin shrink-0" /> : <Sparkles size={16} className="shrink-0" />}
+              {enrichingAll ? 'Enriching...' : `Enrich (${counts.RAW})`}
             </button>
             <button
               onClick={handleBroadcastAll}
               disabled={broadcastingAll || counts.PENDING === 0}
-              className="flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold bg-surface-primary text-text-primary border border-border-primary hover:bg-surface-secondary disabled:opacity-40 disabled:cursor-not-allowed rounded-xl transition-all shadow-sm"
+              className="flex items-center gap-2 px-4 py-2 text-[13px] sm:text-[14px] font-semibold bg-surface-primary text-text-primary border border-border-primary hover:bg-surface-secondary disabled:opacity-40 disabled:cursor-not-allowed rounded-md transition-all shadow-sm"
             >
-              {broadcastingAll ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
+              {broadcastingAll ? <Loader2 size={16} className="animate-spin shrink-0" /> : <Send size={16} className="shrink-0" />}
               {broadcastingAll ? 'Sending...' : `Broadcast (${counts.PENDING})`}
             </button>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="flex items-center gap-2 px-8 pb-0">
+        <div className="flex items-center gap-1 sm:gap-2 px-4 sm:px-6 lg:px-8 pb-0 overflow-x-auto -mb-px">
           {FILTERS.map((f) => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`px-4 py-2.5 text-[13px] font-bold transition-all relative top-[1px] ${filter === f.key
-                  ? 'text-accent-blue-text border-b-2 border-accent-blue-text'
-                  : 'text-text-tertiary hover:text-text-primary'
+              className={`px-3 py-2 text-[12px] sm:text-[13px] font-bold transition-all shrink-0 rounded-md cursor-pointer ${filter === f.key
+                  ? 'text-accent-blue-text bg-status-pending-bg'
+                  : 'text-text-tertiary hover:text-text-primary hover:bg-surface-tertiary'
                 }`}
             >
               {f.label}
-              <span className={`text-[10px] ml-1.5 px-1.5 py-0.5 rounded-full font-bold ${f.key === 'RAW' ? 'bg-surface-tertiary text-text-secondary' :
+              <span className={`text-[10px] ml-1.5 px-1.5 py-0.5 rounded-md font-bold ${f.key === 'RAW' ? 'bg-surface-tertiary text-text-secondary' :
                   f.key === 'PENDING' ? 'bg-accent-yellow text-accent-yellow-text' :
                     f.key === 'APPROVED' ? 'bg-accent-blue text-accent-blue-text' :
                       'bg-surface-tertiary text-text-primary'
@@ -194,10 +206,10 @@ export function FeedView({ project, items, settings, onItemsChange, onEditProjec
       </header>
 
       {/* Feed */}
-      <div className="flex-1 overflow-y-auto p-8 bg-surface-secondary">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-surface-secondary">
         {filteredItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
-            <div className="w-16 h-16 rounded-2xl bg-surface-primary border border-border-primary flex items-center justify-center mb-5 shadow-sm">
+            <div className="w-16 h-16 rounded-lg bg-surface-primary border border-border-primary flex items-center justify-center mb-5 shadow-sm">
               <Search size={24} className="text-text-tertiary" />
             </div>
             <h3 className="text-base font-bold text-text-primary mb-1">
@@ -210,7 +222,7 @@ export function FeedView({ project, items, settings, onItemsChange, onEditProjec
             </p>
           </div>
         ) : (
-          <div className="space-y-4 max-w-4xl mx-auto">
+          <div className="space-y-4 max-w-4xl mx-auto w-full">
             {filteredItems.map((item) => (
               <ContentCard
                 key={item.id}

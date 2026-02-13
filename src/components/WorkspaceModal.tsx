@@ -15,7 +15,7 @@ function emptyProject(): ProjectConfig {
   return { id: crypto.randomUUID(), name: '', icon: 'feather', sources: [], scanCount: 5, telegramChatId: '', telegramToken: '', prompts: { discovery: '', enrichment: '' } };
 }
 
-const inputClass = 'w-full bg-surface-tertiary border border-border-primary rounded-xl px-4 py-3 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-text-primary focus:border-transparent transition-all';
+const inputClass = 'w-full bg-surface-tertiary border border-border-primary rounded-md px-3 py-2 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-text-primary focus:border-transparent transition-all';
 const textareaClass = inputClass + ' resize-none';
 
 export function WorkspaceModal({ open, project, onClose, onSave, onDelete }: Props) {
@@ -75,36 +75,36 @@ export function WorkspaceModal({ open, project, onClose, onSave, onDelete }: Pro
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-      <div className="bg-surface-primary rounded-3xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col shadow-2xl border border-border-primary">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4">
+      <div className="bg-surface-primary rounded-t-lg sm:rounded-lg w-full max-w-2xl max-h-[90dvh] sm:max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-border-primary">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-border-secondary shrink-0">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-border-secondary shrink-0">
           <h2 className="text-xl font-bold text-text-primary">{isEdit ? 'Edit Workspace' : 'New Workspace'}</h2>
-          <button onClick={onClose} className="p-2 rounded-xl hover:bg-surface-tertiary text-text-tertiary hover:text-text-primary transition-colors"><X size={20} /></button>
+          <button onClick={onClose} className="p-2 rounded-md hover:bg-surface-tertiary text-text-tertiary hover:text-text-primary transition-colors"><X size={20} /></button>
         </div>
 
         {/* Tabs */}
-        <div className="flex items-center gap-1 px-6 pt-4 shrink-0">
+        <div className="flex items-center gap-1 px-4 sm:px-6 pt-4 shrink-0 overflow-x-auto">
           <button
             onClick={() => setActiveTab('general')}
-            className={`px-4 py-2 text-sm font-bold rounded-xl transition-colors ${activeTab === 'general' ? 'bg-btn-primary-bg text-btn-primary-text' : 'text-text-tertiary hover:text-text-primary hover:bg-surface-tertiary'}`}
+            className={`px-3 py-2 text-sm font-bold rounded-md transition-colors ${activeTab === 'general' ? 'bg-btn-primary-bg text-btn-primary-text' : 'text-text-tertiary hover:text-text-primary hover:bg-surface-tertiary'}`}
           >
             General
           </button>
           <button
             onClick={() => setActiveTab('settings')}
-            className={`flex items-center gap-1.5 px-4 py-2 text-sm font-bold rounded-xl transition-colors ${activeTab === 'settings' ? 'bg-btn-primary-bg text-btn-primary-text' : 'text-text-tertiary hover:text-text-primary hover:bg-surface-tertiary'}`}
+            className={`flex items-center gap-1.5 px-3 py-2 text-sm font-bold rounded-md transition-colors ${activeTab === 'settings' ? 'bg-btn-primary-bg text-btn-primary-text' : 'text-text-tertiary hover:text-text-primary hover:bg-surface-tertiary'}`}
           >
             <Settings size={14} /> Settings
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-6 overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-6 overflow-y-auto overscroll-contain">
           {activeTab === 'general' && (
             <>
               {/* Name + Icon */}
-              <div className="grid grid-cols-[1fr_auto] gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-4">
                 <div>
                   <label className="text-sm font-bold text-text-secondary mb-2 block">Workspace Name</label>
                   <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g., Montreal Culture" className={inputClass} />
@@ -122,7 +122,7 @@ export function WorkspaceModal({ open, project, onClose, onSave, onDelete }: Pro
                 </label>
                 <div className="flex items-center gap-3">
                   <input type="range" min={1} max={20} value={form.scanCount} onChange={(e) => setForm({ ...form, scanCount: Number(e.target.value) })} className="flex-1 accent-text-primary h-2 bg-surface-tertiary rounded-lg appearance-none cursor-pointer" />
-                  <input type="number" min={1} max={20} value={form.scanCount} onChange={(e) => { const v = Math.min(20, Math.max(1, Number(e.target.value) || 1)); setForm({ ...form, scanCount: v }); }} className="w-16 bg-surface-tertiary border border-border-primary rounded-xl px-3 py-2 text-sm text-center text-text-primary focus:outline-none focus:ring-2 focus:ring-text-primary transition-all font-bold" />
+                  <input type="number" min={1} max={20} value={form.scanCount} onChange={(e) => { const v = Math.min(20, Math.max(1, Number(e.target.value) || 1)); setForm({ ...form, scanCount: v }); }} className="w-16 bg-surface-tertiary border border-border-primary rounded-md px-3 py-2 text-sm text-center text-text-primary focus:outline-none focus:ring-2 focus:ring-text-primary transition-all font-bold" />
                 </div>
                 <p className="text-[11px] text-text-tertiary mt-2">Number of results to discover per scan (1-20)</p>
               </div>
@@ -133,7 +133,7 @@ export function WorkspaceModal({ open, project, onClose, onSave, onDelete }: Pro
                 {form.sources.length > 0 && (
                   <div className="space-y-2 mb-3">
                     {form.sources.map((src, idx) => (
-                      <div key={idx} className="flex items-center gap-2 bg-surface-tertiary border border-border-secondary rounded-xl px-3 py-2.5 group">
+                      <div key={idx} className="flex items-center gap-2 bg-surface-tertiary border border-border-secondary rounded-md px-3 py-2 group">
                         {editingIdx === idx ? (
                           <>
                             <div className="flex-1 flex flex-col gap-1.5">
@@ -143,8 +143,8 @@ export function WorkspaceModal({ open, project, onClose, onSave, onDelete }: Pro
                                 <input type="text" value={editingUrl} onChange={(e) => setEditingUrl(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') confirmEditSource(); if (e.key === 'Escape') { setEditingIdx(null); setEditingName(''); setEditingUrl(''); } }} placeholder="https://..." className="bg-transparent text-xs text-text-tertiary focus:outline-none flex-1" />
                               </div>
                             </div>
-                            <button onClick={confirmEditSource} className="p-1.5 rounded-lg hover:bg-emerald-100 text-emerald-600 transition-colors"><Check size={16} /></button>
-                            <button onClick={() => { setEditingIdx(null); setEditingName(''); setEditingUrl(''); }} className="p-1.5 rounded-lg hover:bg-surface-tertiary text-text-tertiary transition-colors"><X size={16} /></button>
+                            <button onClick={confirmEditSource} className="p-1.5 rounded-md hover:bg-emerald-100 text-emerald-600 transition-colors"><Check size={16} /></button>
+                            <button onClick={() => { setEditingIdx(null); setEditingName(''); setEditingUrl(''); }} className="p-1.5 rounded-md hover:bg-surface-tertiary text-text-tertiary transition-colors"><X size={16} /></button>
                           </>
                         ) : (
                           <>
@@ -156,8 +156,8 @@ export function WorkspaceModal({ open, project, onClose, onSave, onDelete }: Pro
                                 </span>
                               )}
                             </div>
-                            <button onClick={() => { setEditingIdx(idx); setEditingName(form.sources[idx].name); setEditingUrl(form.sources[idx].url); }} className="p-1.5 rounded-lg hover:bg-surface-secondary text-text-tertiary hover:text-text-primary opacity-0 group-hover:opacity-100 transition-all"><Pencil size={14} /></button>
-                            <button onClick={() => removeSource(idx)} className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 text-text-tertiary hover:text-red-600 opacity-0 group-hover:opacity-100 transition-all"><Trash2 size={14} /></button>
+                            <button onClick={() => { setEditingIdx(idx); setEditingName(form.sources[idx].name); setEditingUrl(form.sources[idx].url); }} className="p-1.5 rounded-md hover:bg-surface-secondary text-text-tertiary hover:text-text-primary opacity-0 group-hover:opacity-100 transition-all"><Pencil size={14} /></button>
+                            <button onClick={() => removeSource(idx)} className="p-1.5 rounded-md hover:bg-red-50 dark:hover:bg-red-500/10 text-text-tertiary hover:text-red-600 opacity-0 group-hover:opacity-100 transition-all"><Trash2 size={14} /></button>
                           </>
                         )}
                       </div>
@@ -165,9 +165,9 @@ export function WorkspaceModal({ open, project, onClose, onSave, onDelete }: Pro
                   </div>
                 )}
                 <div className="space-y-2">
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     <input type="text" value={newSourceName} onChange={(e) => setNewSourceName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addSource(); } }} placeholder="Source name (e.g., Kijiji, MTL Blog)..." className={inputClass} />
-                    <button type="button" onClick={addSource} disabled={!newSourceName.trim()} className="flex items-center gap-1.5 px-4 py-3 text-sm font-bold bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover disabled:opacity-30 rounded-xl transition-colors shrink-0">
+                    <button type="button" onClick={addSource} disabled={!newSourceName.trim()} className="flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-bold bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover disabled:opacity-30 rounded-md transition-colors shrink-0">
                       <Plus size={16} /> Add
                     </button>
                   </div>
@@ -220,15 +220,15 @@ export function WorkspaceModal({ open, project, onClose, onSave, onDelete }: Pro
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-5 border-t border-border-secondary shrink-0 bg-surface-primary">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 border-t border-border-secondary shrink-0 bg-surface-primary safe-area-pb">
           <div>
             {isEdit && onDelete && (
-              <button onClick={() => { onDelete(form.id); onClose(); }} className="px-4 py-2.5 text-sm text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl font-bold transition-colors">Delete Workspace</button>
+              <button onClick={() => { onDelete(form.id); onClose(); }} className="px-4 py-2 text-sm text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-md font-bold transition-colors">Delete Workspace</button>
             )}
           </div>
           <div className="flex gap-3">
-            <button onClick={onClose} className="px-5 py-2.5 text-sm rounded-xl hover:bg-surface-tertiary text-text-secondary font-bold transition-colors">Cancel</button>
-            <button onClick={handleSave} disabled={!form.name.trim()} className="px-6 py-2.5 text-sm bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover disabled:opacity-40 rounded-xl font-bold transition-colors shadow-sm">{isEdit ? 'Save Changes' : 'Create Workspace'}</button>
+            <button onClick={onClose} className="px-4 py-2 text-sm rounded-md hover:bg-surface-tertiary text-text-secondary font-bold transition-colors">Cancel</button>
+            <button onClick={handleSave} disabled={!form.name.trim()} className="px-4 py-2 text-sm bg-btn-primary-bg text-btn-primary-text hover:bg-btn-primary-hover disabled:opacity-40 rounded-md font-bold transition-colors shadow-sm">{isEdit ? 'Save Changes' : 'Create Workspace'}</button>
           </div>
         </div>
       </div>
